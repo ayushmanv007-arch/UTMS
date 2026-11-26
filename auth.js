@@ -152,28 +152,25 @@ function getCurrentUser() {
 
 function logout() {
   localStorage.removeItem("gc_current_user");
-  const isInPages = window.location.pathname.includes("/pages/");
-  window.location.href = isInPages ? "../index.html" : "index.html";
+  window.location.href = "index.html";
 }
 
 function requireAuth(allowedRole) {
   const user = getCurrentUser();
-  const isInPages = window.location.pathname.includes("/pages/");
-  const loginUrl = isInPages ? "../index.html" : "index.html";
 
   if (!user) {
-    window.location.href = loginUrl;
+    window.location.href = "index.html";
     return null;
   }
 
   if (allowedRole && user.role !== allowedRole) {
     // Redirect to correct dashboard
     if (user.role === "admin") {
-      window.location.href = isInPages ? "admin-dashboard.html" : "pages/admin-dashboard.html";
+      window.location.href = "admin-dashboard.html";
     } else if (user.role === "driver") {
-      window.location.href = isInPages ? "driver-dashboard.html" : "pages/driver-dashboard.html";
+      window.location.href = "driver-dashboard.html";
     } else {
-      window.location.href = isInPages ? "student-dashboard.html" : "pages/student-dashboard.html";
+      window.location.href = "student-dashboard.html";
     }
     return null;
   }

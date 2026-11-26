@@ -5,8 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Campus Golf Cart Transit - Login</title>
   
-  <!-- Primary and fallback stylesheets -->
-  <link rel="stylesheet" href="css/style.css">
+  <!-- Primary stylesheet -->
   <link rel="stylesheet" href="style.css">
   
   <!-- Clean typography -->
@@ -227,9 +226,9 @@
       <!-- Registration Links -->
       <div style="text-align: center; margin-top: 1.25rem; font-size: 0.85rem;" id="regLinkArea">
         <span style="color: var(--text-muted);">New Student?</span> 
-        <a href="pages/student-register.html" style="color: var(--primary); font-weight: 700; text-decoration: none;">Register with University UID</a>
+        <a href="student-register.html" style="color: var(--primary); font-weight: 700; text-decoration: none;">Register with University UID</a>
         <div style="margin-top: 0.4rem;">
-          <a href="pages/driver-register.html" style="color: var(--text-muted); font-size: 0.8rem;">Apply as a Campus Driver →</a>
+          <a href="driver-register.html" style="color: var(--text-muted); font-size: 0.8rem;">Apply as a Campus Driver →</a>
         </div>
       </div>
 
@@ -246,8 +245,8 @@
     </div>
   </div>
 
-  <script src="js/storage.js"></script>
-  <script src="js/auth.js"></script>
+  <script src="storage.js"></script>
+  <script src="auth.js"></script>
   <script>
     let currentRole = "student";
 
@@ -298,11 +297,11 @@
       const res = login(id, pass, currentRole);
       if (res.success) {
         if (res.role === "admin") {
-          window.location.href = "pages/admin-dashboard.html";
+          window.location.href = "admin-dashboard.html";
         } else if (res.role === "driver") {
-          window.location.href = "pages/driver-dashboard.html";
+          window.location.href = "driver-dashboard.html";
         } else {
-          window.location.href = "pages/student-dashboard.html";
+          window.location.href = "student-dashboard.html";
         }
       } else {
         alert(res.message);
