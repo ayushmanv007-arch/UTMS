@@ -4,74 +4,48 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Campus Golf Cart Transit - Login</title>
+  
+  <!-- Primary and fallback stylesheets -->
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="style.css">
+  
+  <!-- Clean typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
   <style>
-    .login-wrapper {
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 1.5rem;
-      background: linear-gradient(135deg, #969ea9 0%, #F5F7FB 100%);
+    /* Complete self-contained styling for resilient rendering across all hosts */
+    :root {
+      --primary: #2563EB;
+      --primary-hover: #1D4ED8;
+      --primary-light: #EFF6FF;
+      --bg-main: #F5F7FB;
+      --bg-card: #FFFFFF;
+      --border-color: #E2E8F0;
+      --border-focus: #3B82F6;
+      --text-main: #1E293B;
+      --text-muted: #64748B;
+      --radius: 14px;
+      --radius-sm: 8px;
+      --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+      --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.05);
     }
-    .login-card {
-      width: 100%;
-      max-width: 440px;
-      background: #ffffff;
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow-lg);
-      padding: 2.2rem 2rem;
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
     }
-    .role-tabs {
-      display: flex;
-      background: #F1F5F9;
-      border-radius: var(--radius-sm);
-      padding: 4px;
-      margin: 1.5rem 0;
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
     }
-    .role-tab-btn {
-      flex: 1;
-      padding: 0.6rem 0.4rem;
-      border: none;
-      background: transparent;
-      font-size: 0.85rem;
-      font-weight: 700;
-      color: var(--text-muted);
-      border-radius: 6px;
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-    .role-tab-btn.active {
-      background: #ffffff;
-      color: var(--primary);
-      box-shadow: var(--shadow-sm);
-    }
-    .demo-accounts-box {
-      margin-top: 1.5rem;
-      padding: 0.85rem;
-      background: #F8FAFC;
-      border: 1px dashed var(--border-color);
-      border-radius: var(--radius-sm);
-      font-size: 0.8rem;
-    }
-    .demo-chip {
-      background: #E2E8F0;
-      padding: 0.2rem 0.5rem;
-      border-radius: 4px;
-      font-family: monospace;
-      cursor: pointer;
-      display: inline-block;
-      margin: 2px 0;
-    }
-    .demo-chip:hover {
-      background: #CBD5E1;
-    }
-  </style>
-  <style>
+
     .login-wrapper {
       min-height: 100vh;
       display: flex;
@@ -80,6 +54,7 @@
       padding: 1.5rem;
       background: linear-gradient(135deg, #EFF6FF 0%, #F5F7FB 100%);
     }
+
     .login-card {
       width: 100%;
       max-width: 440px;
@@ -89,6 +64,19 @@
       box-shadow: var(--shadow-lg);
       padding: 2.2rem 2rem;
     }
+
+    .brand-icon {
+      font-size: 2rem;
+      width: 52px;
+      height: 52px;
+      background: var(--primary-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--radius-sm);
+      margin: 0 auto 0.75rem auto;
+    }
+
     .role-tabs {
       display: flex;
       background: #F1F5F9;
@@ -96,11 +84,13 @@
       padding: 4px;
       margin: 1.5rem 0;
     }
+
     .role-tab-btn {
       flex: 1;
-      padding: 0.6rem 0.4rem;
+      padding: 0.65rem 0.4rem;
       border: none;
       background: transparent;
+      font-family: inherit;
       font-size: 0.85rem;
       font-weight: 700;
       color: var(--text-muted);
@@ -108,28 +98,94 @@
       cursor: pointer;
       transition: all 0.2s;
     }
+
     .role-tab-btn.active {
       background: #ffffff;
       color: var(--primary);
       box-shadow: var(--shadow-sm);
     }
+
+    .form-group {
+      margin-bottom: 1.15rem;
+      text-align: left;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+      color: var(--text-main);
+    }
+
+    .form-group input {
+      width: 100%;
+      font-family: inherit;
+      font-size: 0.95rem;
+      padding: 0.75rem 0.95rem;
+      border: 1.5px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      background-color: #ffffff;
+      color: var(--text-main);
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .form-group input:focus {
+      border-color: var(--border-focus);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    }
+
+    .btn {
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
+      padding: 0.75rem 1.25rem;
+      border-radius: var(--radius-sm);
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--primary-hover);
+    }
+
+    .full-width {
+      width: 100%;
+    }
+
     .demo-accounts-box {
       margin-top: 1.5rem;
-      padding: 0.85rem;
+      padding: 0.95rem;
       background: #F8FAFC;
       border: 1px dashed var(--border-color);
       border-radius: var(--radius-sm);
       font-size: 0.8rem;
+      text-align: left;
     }
+
     .demo-chip {
       background: #E2E8F0;
-      padding: 0.2rem 0.5rem;
+      padding: 0.2rem 0.55rem;
       border-radius: 4px;
       font-family: monospace;
       cursor: pointer;
       display: inline-block;
       margin: 2px 0;
+      transition: background 0.15s;
     }
+
     .demo-chip:hover {
       background: #CBD5E1;
     }
@@ -140,9 +196,9 @@
   <div class="login-wrapper">
     <div class="login-card">
       <div style="text-align: center; margin-bottom: 1.25rem;">
-        <div class="brand-icon" style="margin: 0 auto 0.75rem auto;">🛺</div>
-        <h2 style="font-size: 1.45rem; color: var(--primary); font-weight: 800;">Campus Golf Cart Transit</h2>
-        <p style="font-size: 0.85rem; color: var(--text-muted);">Instant electric rides across campus for students & staff</p>
+        <div class="brand-icon">🛺</div>
+        <h2 style="font-size: 1.5rem; color: var(--primary); font-weight: 800;">Campus Golf Cart Transit</h2>
+        <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.25rem;">Instant electric rides across campus for students & staff</p>
       </div>
 
       <!-- Role Tabs -->
@@ -163,7 +219,7 @@
           <input type="password" id="loginPassword" placeholder="Enter password" required value="123456">
         </div>
 
-        <button type="submit" class="btn btn-primary full-width" style="margin-top: 1rem;">
+        <button type="submit" class="btn btn-primary full-width" style="margin-top: 0.5rem;">
           Log In to Portal
         </button>
       </form>
@@ -179,11 +235,11 @@
 
       <!-- Demo Credentials Quick-Fill Helper -->
       <div class="demo-accounts-box">
-        <strong>Demo Accounts (Click to autofill):</strong>
-        <div style="margin-top: 0.4rem;">
+        <strong style="color:var(--text-main);">Demo Accounts (Click to autofill):</strong>
+        <div style="margin-top: 0.5rem; display: flex; flex-direction: column; gap: 0.3rem;">
           <div>🎓 <strong>Student:</strong> <span class="demo-chip" onclick="fillDemo('12345678', '123456', 'student')">UID: 12345678 / 123456</span></div>
-          <div style="margin-top: 0.25rem;">🛺 <strong>Driver:</strong> <span class="demo-chip" onclick="fillDemo('DRV1001', 'driver123', 'driver')">ID: DRV1001 / driver123</span></div>
-          <div style="margin-top: 0.25rem;">🛡️ <strong>Admin:</strong> <span class="demo-chip" onclick="fillDemo('admin@test.com', 'admin123', 'admin')">admin@test.com / admin123</span></div>
+          <div>🛺 <strong>Driver:</strong> <span class="demo-chip" onclick="fillDemo('DRV1001', 'driver123', 'driver')">ID: DRV1001 / driver123</span></div>
+          <div>🛡️ <strong>Admin:</strong> <span class="demo-chip" onclick="fillDemo('admin@test.com', 'admin123', 'admin')">admin@test.com / admin123</span></div>
         </div>
       </div>
 
