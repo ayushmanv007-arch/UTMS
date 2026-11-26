@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Registration - Campus Golf Cart</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    .reg-wrapper {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1.5rem;
+      background: linear-gradient(135deg, #EFF6FF 0%, #F5F7FB 100%);
+    }
+    .reg-card {
+      width: 100%;
+      max-width: 500px;
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-lg);
+      padding: 2.2rem 2rem;
+    }
+    .whitelist-hint {
+      background: #EFF6FF;
+      border: 1px solid #BFDBFE;
+      padding: 0.85rem;
+      border-radius: var(--radius-sm);
+      margin-bottom: 1.25rem;
+      font-size: 0.82rem;
+      color: #1E40AF;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="reg-wrapper">
+    <div class="reg-card">
+      <div style="text-align: center; margin-bottom: 1.25rem;">
+        <div class="brand-icon" style="margin: 0 auto 0.75rem auto;">🎓</div>
+        <h2 style="font-size: 1.45rem; color: var(--primary); font-weight: 800;">Student Registration</h2>
+        <p style="font-size: 0.85rem; color: var(--text-muted);">Only pre-authorized university student UIDs are eligible</p>
+      </div>
+
+      <!-- Whitelist Notice -->
+      <div class="whitelist-hint">
+        <strong>⚠️ University UID Verification:</strong><br>
+        Students can only register using a UID added by the Admin.
+        <div style="margin-top: 0.35rem;">
+          Try authorized demo UIDs: 
+          <span style="cursor:pointer; font-weight:700; text-decoration:underline;" onclick="fillUid('12345679', 'Priya Patel', 'Electronics Engg')">12345679</span> or 
+          <span style="cursor:pointer; font-weight:700; text-decoration:underline;" onclick="fillUid('12345680', 'Ananya Iyer', 'Business School')">12345680</span>
+        </div>
+      </div>
+
+      <form onsubmit="handleStudentRegister(event)">
+        <div class="form-group">
+          <label>University UID *</label>
+          <input type="text" id="regUid" placeholder="e.g. 12345679" required>
+        </div>
+
+        <div class="form-group">
+          <label>Full Name *</label>
+          <input type="text" id="regName" placeholder="Student Name" required>
+        </div>
+
+        <div class="form-group">
+          <label>Department / School *</label>
+          <input type="text" id="regDept" placeholder="e.g. Computer Science" required>
+        </div>
+
+        <div class="form-group">
+          <label>Campus Email *</label>
+          <input type="email" id="regEmail" placeholder="student@campus.edu" required>
+        </div>
+
+        <div class="form-group">
+          <label>Mobile Number</label>
+          <input type="tel" id="regMobile" placeholder="+91 98765 00000">
+        </div>
+
+        <div class="form-group">
+          <label>Password *</label>
+          <input type="password" id="regPassword" placeholder="Create password" required minlength="4">
+        </div>
+
+        <button type="submit" class="btn btn-primary full-width" style="margin-top: 1rem;">
+          Complete Registration (Receive ₹500 Balance)
+        </button>
+      </form>
+
+      <div style="text-align: center; margin-top: 1.25rem; font-size: 0.85rem;">
+        <span style="color: var(--text-muted);">Already registered?</span> 
+        <a href="../index.html" style="color: var(--primary); font-weight: 700; text-decoration: none;">Log In here</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/storage.js"></script>
+  <script src="../js/auth.js"></script>
+  <script>
+    function fillUid(uid, name, dept) {
+      document.getElementById("regUid").value = uid;
+      document.getElementById("regName").value = name;
+      document.getElementById("regDept").value = dept;
+      document.getElementById("regEmail").value = `${name.toLowerCase().replace(' ', '.')}@campus.edu`;
+      document.getElementById("regPassword").value = "123456";
+    }
+
+    function handleStudentRegister(e) {
+      e.preventDefault();
+      const uid = document.getElementById("regUid").value;
+      const name = document.getElementById("regName").value;
+      const dept = document.getElementById("regDept").value;
+      const email = document.getElementById("regEmail").value;
+      const mobile = document.getElementById("regMobile").value;
+      const pass = document.getElementById("regPassword").value;
+
+      const res = registerStudent(uid, name, email, pass, dept, mobile);
+      if (!res.success) {
+        alert(res.message);
+        return;
+      }
+
+      alert("Registration successful! ₹500.00 wallet credit added to your account. Logging you in now...");
+      localStorage.setItem("gc_current_user", JSON.stringify(res.user));
+      window.location.href = "student-dashboard.html";
+    }
+  </script>
+</body>
+</html>

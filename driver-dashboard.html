@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Driver Dashboard - Campus Golf Cart</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <div class="app-container">
+    
+    <!-- Sidebar -->
+    <aside class="app-sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-icon">🛺</div>
+        <div class="brand-text">
+          <h2>DriverTransit</h2>
+          <span>Campus Driver App</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a href="driver-dashboard.html" class="nav-link active">🛺 Driver Console</a>
+        <a href="../index.html" class="nav-link">🔄 Switch Account</a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-profile-widget">
+          <div class="profile-avatar">AK</div>
+          <div class="profile-meta">
+            <strong class="profile-name" id="driverNameDisplay">Amit Kumar</strong>
+            <small class="profile-sub" id="driverIdBadge">Driver ID: DRV1001</small>
+          </div>
+        </div>
+        <button class="btn btn-outline btn-sm full-width" onclick="logout()">Log Out</button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      
+      <div class="top-bar">
+        <div class="page-title">
+          <h1>Driver Operations Console</h1>
+          <p>Assigned Golf Cart: <strong id="driverCartDisplay" style="color:var(--primary);">GC-04 (Blue Express)</strong></p>
+        </div>
+
+        <!-- Online / Offline Toggle Switch -->
+        <div class="toggle-switch-container">
+          <label class="switch">
+            <input type="checkbox" id="driverOnlineToggle" onchange="handleToggleOnline()">
+            <span class="slider"></span>
+          </label>
+          <div>
+            <span style="font-size:0.75rem; color:var(--text-muted); display:block;">STATUS</span>
+            <strong id="driverOnlineLabel" style="font-size:0.85rem; color:#16A34A;">Active & Available</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- Financial Metrics Grid with 30% Admin Cut -->
+      <div class="stats-grid">
+        
+        <div class="stat-card">
+          <div class="stat-icon bg-blue">💰</div>
+          <div class="stat-info">
+            <span class="stat-label">Total Fares Collected</span>
+            <strong class="stat-value" id="driverTotalGross">₹2,400.00</strong>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon bg-orange">🏛️</div>
+          <div class="stat-info">
+            <span class="stat-label">Admin Commission (30%)</span>
+            <strong class="stat-value" id="driverAdminCut" style="color:#DC2626;">₹720.00</strong>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon bg-green">💵</div>
+          <div class="stat-info">
+            <span class="stat-label">Your Net Payout (70%)</span>
+            <strong class="stat-value" id="driverNetPayout" style="color:#16A34A;">₹1,680.00</strong>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon bg-purple">🏁</div>
+          <div class="stat-info">
+            <span class="stat-label">Completed Rides</span>
+            <strong class="stat-value" id="driverTotalRides">120</strong>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Live Current Ride & Payment Confirmation Box -->
+      <div style="margin-bottom: 2rem;">
+        <h3 style="font-size:1.25rem; color:#1E293B; margin-bottom:0.75rem;">Current Ride Request / Controls</h3>
+        <div id="driverCurrentRideContainer">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Driver Ride History -->
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+          <h3 style="font-size:1.15rem; color:#1E293B;">Ride History & Commission Log</h3>
+          <span style="font-size:0.8rem; color:#64748B;">30% Admin / 70% Driver split</span>
+        </div>
+
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Ride ID</th>
+                <th>Passenger</th>
+                <th>Route</th>
+                <th>Total Fare</th>
+                <th>Net Share (70%)</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="driverRideHistoryTableBody">
+              <!-- Dynamically populated -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </main>
+
+  </div>
+
+  <script src="../js/storage.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/rides.js"></script>
+  <script src="../js/driver.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      initDriverDashboard();
+    });
+  </script>
+</body>
+</html>

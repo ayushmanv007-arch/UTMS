@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Campus Golf Cart Transit - Login</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    .login-wrapper {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      background: linear-gradient(135deg, #969ea9 0%, #F5F7FB 100%);
+    }
+    .login-card {
+      width: 100%;
+      max-width: 440px;
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-lg);
+      padding: 2.2rem 2rem;
+    }
+    .role-tabs {
+      display: flex;
+      background: #F1F5F9;
+      border-radius: var(--radius-sm);
+      padding: 4px;
+      margin: 1.5rem 0;
+    }
+    .role-tab-btn {
+      flex: 1;
+      padding: 0.6rem 0.4rem;
+      border: none;
+      background: transparent;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .role-tab-btn.active {
+      background: #ffffff;
+      color: var(--primary);
+      box-shadow: var(--shadow-sm);
+    }
+    .demo-accounts-box {
+      margin-top: 1.5rem;
+      padding: 0.85rem;
+      background: #F8FAFC;
+      border: 1px dashed var(--border-color);
+      border-radius: var(--radius-sm);
+      font-size: 0.8rem;
+    }
+    .demo-chip {
+      background: #E2E8F0;
+      padding: 0.2rem 0.5rem;
+      border-radius: 4px;
+      font-family: monospace;
+      cursor: pointer;
+      display: inline-block;
+      margin: 2px 0;
+    }
+    .demo-chip:hover {
+      background: #CBD5E1;
+    }
+  </style>
+  <style>
+    .login-wrapper {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      background: linear-gradient(135deg, #EFF6FF 0%, #F5F7FB 100%);
+    }
+    .login-card {
+      width: 100%;
+      max-width: 440px;
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-lg);
+      padding: 2.2rem 2rem;
+    }
+    .role-tabs {
+      display: flex;
+      background: #F1F5F9;
+      border-radius: var(--radius-sm);
+      padding: 4px;
+      margin: 1.5rem 0;
+    }
+    .role-tab-btn {
+      flex: 1;
+      padding: 0.6rem 0.4rem;
+      border: none;
+      background: transparent;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .role-tab-btn.active {
+      background: #ffffff;
+      color: var(--primary);
+      box-shadow: var(--shadow-sm);
+    }
+    .demo-accounts-box {
+      margin-top: 1.5rem;
+      padding: 0.85rem;
+      background: #F8FAFC;
+      border: 1px dashed var(--border-color);
+      border-radius: var(--radius-sm);
+      font-size: 0.8rem;
+    }
+    .demo-chip {
+      background: #E2E8F0;
+      padding: 0.2rem 0.5rem;
+      border-radius: 4px;
+      font-family: monospace;
+      cursor: pointer;
+      display: inline-block;
+      margin: 2px 0;
+    }
+    .demo-chip:hover {
+      background: #CBD5E1;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="login-wrapper">
+    <div class="login-card">
+      <div style="text-align: center; margin-bottom: 1.25rem;">
+        <div class="brand-icon" style="margin: 0 auto 0.75rem auto;">🛺</div>
+        <h2 style="font-size: 1.45rem; color: var(--primary); font-weight: 800;">Campus Golf Cart Transit</h2>
+        <p style="font-size: 0.85rem; color: var(--text-muted);">Instant electric rides across campus for students & staff</p>
+      </div>
+
+      <!-- Role Tabs -->
+      <div class="role-tabs">
+        <button class="role-tab-btn active" id="tabStudent" onclick="switchLoginRole('student')">🎓 Student</button>
+        <button class="role-tab-btn" id="tabDriver" onclick="switchLoginRole('driver')">🛺 Driver</button>
+        <button class="role-tab-btn" id="tabAdmin" onclick="switchLoginRole('admin')">🛡️ Admin</button>
+      </div>
+
+      <form id="loginForm" onsubmit="handleLoginSubmit(event)">
+        <div class="form-group">
+          <label id="identifierLabel">University UID or Email</label>
+          <input type="text" id="loginIdentifier" placeholder="Enter UID (e.g. 12345678)" required value="12345678">
+        </div>
+
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="loginPassword" placeholder="Enter password" required value="123456">
+        </div>
+
+        <button type="submit" class="btn btn-primary full-width" style="margin-top: 1rem;">
+          Log In to Portal
+        </button>
+      </form>
+
+      <!-- Registration Links -->
+      <div style="text-align: center; margin-top: 1.25rem; font-size: 0.85rem;" id="regLinkArea">
+        <span style="color: var(--text-muted);">New Student?</span> 
+        <a href="pages/student-register.html" style="color: var(--primary); font-weight: 700; text-decoration: none;">Register with University UID</a>
+        <div style="margin-top: 0.4rem;">
+          <a href="pages/driver-register.html" style="color: var(--text-muted); font-size: 0.8rem;">Apply as a Campus Driver →</a>
+        </div>
+      </div>
+
+      <!-- Demo Credentials Quick-Fill Helper -->
+      <div class="demo-accounts-box">
+        <strong>Demo Accounts (Click to autofill):</strong>
+        <div style="margin-top: 0.4rem;">
+          <div>🎓 <strong>Student:</strong> <span class="demo-chip" onclick="fillDemo('12345678', '123456', 'student')">UID: 12345678 / 123456</span></div>
+          <div style="margin-top: 0.25rem;">🛺 <strong>Driver:</strong> <span class="demo-chip" onclick="fillDemo('DRV1001', 'driver123', 'driver')">ID: DRV1001 / driver123</span></div>
+          <div style="margin-top: 0.25rem;">🛡️ <strong>Admin:</strong> <span class="demo-chip" onclick="fillDemo('admin@test.com', 'admin123', 'admin')">admin@test.com / admin123</span></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    let currentRole = "student";
+
+    function switchLoginRole(role) {
+      currentRole = role;
+      document.querySelectorAll(".role-tab-btn").forEach(b => b.classList.remove("active"));
+      
+      const idInput = document.getElementById("loginIdentifier");
+      const idLabel = document.getElementById("identifierLabel");
+      const passInput = document.getElementById("loginPassword");
+      const regArea = document.getElementById("regLinkArea");
+
+      if (role === "student") {
+        document.getElementById("tabStudent").classList.add("active");
+        idLabel.textContent = "University UID or Email";
+        idInput.placeholder = "Enter UID (e.g. 12345678)";
+        idInput.value = "12345678";
+        passInput.value = "123456";
+        regArea.style.display = "block";
+      } else if (role === "driver") {
+        document.getElementById("tabDriver").classList.add("active");
+        idLabel.textContent = "Driver ID or Email";
+        idInput.placeholder = "Enter Driver ID (e.g. DRV1001)";
+        idInput.value = "DRV1001";
+        passInput.value = "driver123";
+        regArea.style.display = "block";
+      } else if (role === "admin") {
+        document.getElementById("tabAdmin").classList.add("active");
+        idLabel.textContent = "Admin Email";
+        idInput.placeholder = "admin@test.com";
+        idInput.value = "admin@test.com";
+        passInput.value = "admin123";
+        regArea.style.display = "none";
+      }
+    }
+
+    function fillDemo(id, pass, role) {
+      switchLoginRole(role);
+      document.getElementById("loginIdentifier").value = id;
+      document.getElementById("loginPassword").value = pass;
+    }
+
+    function handleLoginSubmit(e) {
+      e.preventDefault();
+      const id = document.getElementById("loginIdentifier").value;
+      const pass = document.getElementById("loginPassword").value;
+
+      const res = login(id, pass, currentRole);
+      if (res.success) {
+        if (res.role === "admin") {
+          window.location.href = "pages/admin-dashboard.html";
+        } else if (res.role === "driver") {
+          window.location.href = "pages/driver-dashboard.html";
+        } else {
+          window.location.href = "pages/student-dashboard.html";
+        }
+      } else {
+        alert(res.message);
+      }
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Dashboard - Campus Golf Cart</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <div class="app-container">
+    
+    <!-- Sidebar Navigation -->
+    <aside class="app-sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-icon">🛺</div>
+        <div class="brand-text">
+          <h2>CampusTransit</h2>
+          <span>Golf Cart Shuttle</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a href="student-dashboard.html" class="nav-link active">🏠 Dashboard</a>
+        <a href="javascript:void(0)" onclick="openPayRideModal()" class="nav-link">💳 Pay for a Ride (₹20)</a>
+        <a href="javascript:void(0)" onclick="handleRechargeWallet(100)" class="nav-link">💰 Top-up Wallet (+₹100)</a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-profile-widget">
+          <div class="profile-avatar">RS</div>
+          <div class="profile-meta">
+            <strong class="profile-name">Rahul Sharma</strong>
+            <small class="profile-sub">UID: 12345678</small>
+          </div>
+        </div>
+        <button class="btn btn-outline btn-sm full-width" onclick="logout()">Log Out</button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      
+      <div class="top-bar">
+        <div class="page-title">
+          <h1 id="studentWelcomeName">Welcome Back, Rahul!</h1>
+          <p>Campus Electric Golf Cart Portal · University UID: <strong id="studentUidDisplay" style="color:var(--primary);">12345678</strong></p>
+        </div>
+        <div>
+          <button class="btn btn-primary" onclick="openPayRideModal()" style="font-size:1rem; padding:0.75rem 1.5rem;">
+            🛺 Pay for a Ride – ₹20
+          </button>
+        </div>
+      </div>
+
+      <!-- Wallet Balance Banner -->
+      <div class="wallet-card">
+        <div class="wallet-balance-box">
+          <span>Available Ride Wallet Balance</span>
+          <h2 id="studentWalletBalance">₹500.00</h2>
+          <small style="color:#DBEAFE;">Fixed fare: ₹20 per campus ride · No advance booking needed</small>
+        </div>
+        <div class="wallet-actions">
+          <button class="btn btn-secondary" onclick="handleRechargeWallet(100)">+ ₹100 Top-up</button>
+          <button class="btn btn-secondary" onclick="handleRechargeWallet(200)">+ ₹200 Top-up</button>
+        </div>
+      </div>
+
+      <!-- Active Ride Status Banner (if in progress) -->
+      <div id="activeRideStatusContainer" style="display: none;">
+        <!-- Injected via JS -->
+      </div>
+
+      <!-- Content Split: Recent Rides & Transactions -->
+      <div class="content-grid-2">
+        
+        <!-- Recent Rides -->
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+            <h3 style="font-size:1.15rem; color:#1E293B;">Recent Rides</h3>
+            <span style="font-size:0.8rem; color:#64748B;">Fixed ₹20/ride</span>
+          </div>
+          <div id="studentRecentRidesList">
+            <!-- Injected via JS -->
+          </div>
+        </div>
+
+        <!-- Transaction History -->
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+            <h3 style="font-size:1.15rem; color:#1E293B;">Wallet Transactions</h3>
+            <span style="font-size:0.8rem; color:#64748B;">Simulated Ledger</span>
+          </div>
+          <div id="studentTransactionList">
+            <!-- Injected via JS -->
+          </div>
+        </div>
+
+      </div>
+
+    </main>
+
+  </div>
+
+  <!-- Modal: Pay for a Ride (Driver ID Lookup & ₹20 Confirmation) -->
+  <div class="modal-backdrop" id="payRideModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 style="font-size:1.2rem; color:#1E293B;">Board & Pay for Golf Cart Ride</h3>
+        <button class="close-btn" onclick="closePayRideModal()">&times;</button>
+      </div>
+
+      <div class="modal-body">
+        <p style="font-size:0.85rem; color:#64748B; margin-bottom:1rem;">
+          Get into any campus golf cart and ask the driver for their <strong>Driver ID</strong> (e.g. <code>DRV1001</code> or <code>DRV1002</code>).
+        </p>
+
+        <!-- Driver ID Lookup -->
+        <div class="form-group">
+          <label>Enter Driver ID *</label>
+          <div style="display:flex; gap:0.5rem;">
+            <input type="text" id="modalDriverIdInput" placeholder="e.g. DRV1001" style="font-family:monospace; font-weight:700; text-transform:uppercase;">
+            <button class="btn btn-secondary" onclick="handleLookupDriver()">Verify Driver</button>
+          </div>
+          <div style="font-size:0.75rem; color:#64748B; margin-top:0.35rem;">
+            Active Demo Drivers: 
+            <span style="cursor:pointer; color:#2563EB; font-weight:700;" onclick="document.getElementById('modalDriverIdInput').value='DRV1001'; handleLookupDriver();">DRV1001</span> | 
+            <span style="cursor:pointer; color:#2563EB; font-weight:700;" onclick="document.getElementById('modalDriverIdInput').value='DRV1002'; handleLookupDriver();">DRV1002</span>
+          </div>
+        </div>
+
+        <!-- Driver Details Preview -->
+        <div id="driverDetailsPreview" style="display: none;">
+          <!-- Dynamically filled with Driver Photo, Cart No, Status -->
+        </div>
+
+        <div class="form-group">
+          <label>Pickup Location</label>
+          <input type="text" id="ridePickupInput" placeholder="e.g. Central Library" value="Central Library">
+        </div>
+
+        <div class="form-group">
+          <label>Destination Drop Location</label>
+          <input type="text" id="rideDropInput" placeholder="e.g. Campus Main Gate" value="Campus Main Gate">
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="closePayRideModal()">Cancel</button>
+        <button class="btn btn-primary" id="confirmRidePayBtn" onclick="handleConfirmRidePayment()" disabled>
+          Confirm Payment of ₹20.00
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/storage.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/rides.js"></script>
+  <script src="../js/student.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      initStudentDashboard();
+    });
+  </script>
+</body>
+</html>

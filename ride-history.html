@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ride History - Campus Golf Cart</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <div class="app-container">
+    
+    <!-- Sidebar -->
+    <aside class="app-sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-icon">📜</div>
+        <div class="brand-text">
+          <h2>RideAudit</h2>
+          <span>History & Receipts</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a href="javascript:void(0)" onclick="goBackToMyDashboard()" class="nav-link active">← Back to Dashboard</a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="btn btn-outline btn-sm full-width" onclick="logout()">Log Out</button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      
+      <div class="top-bar">
+        <div class="page-title">
+          <h1>Campus Ride & Transaction History</h1>
+          <p>Auditable records of all fixed ₹20 golf cart trips and 30% revenue sharing</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Ride ID</th>
+                <th>Transaction ID</th>
+                <th>Student UID</th>
+                <th>Driver ID</th>
+                <th>Route</th>
+                <th>Total Fare</th>
+                <th>Admin (30%)</th>
+                <th>Driver (70%)</th>
+                <th>Date & Time</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="fullRideAuditTableBody">
+              <!-- Dynamically populated -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </main>
+
+  </div>
+
+  <script src="../js/storage.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/rides.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const user = requireAuth();
+      if (!user) return;
+
+      const rides = getRides();
+      const tbody = document.getElementById("fullRideAuditTableBody");
+      
+      // If student, filter to student's rides. If driver, filter to driver's rides. If admin, show all.
+      let filtered = rides;
+      if (user.role === "student") {
+        filtered = rides.filter(r => r.studentUid === user.uid);
+      } else if (user.role === "driver") {
+        filtered = rides.filter(r => r.driverId === user.driverId);
+      }
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="10" style="text-align:center; padding:2rem; color:#64748B;">No ride records found.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(r => `
+        <tr>
+          <td><strong>${r.rideId}</strong></td>
+          <td><span style="font-family:monospace; color:#2563EB;">${r.transactionId}</span></td>
+          <td>${r.studentName}<br><small style="color:#64748B;">UID: ${r.studentUid}</small></td>
+          <td>${r.driverName}<br><small style="color:#64748B;">${r.driverId}</small></td>
+          <td>${r.pickup} ➔ ${r.drop}</td>
+          <td><strong>₹${r.amount.toFixed(2)}</strong></td>
+          <td><span style="color:#DC2626; font-weight:700;">₹${r.adminCommission.toFixed(2)}</span></td>
+          <td><span style="color:#16A34A; font-weight:700;">₹${r.driverNet.toFixed(2)}</span></td>
+          <td>${r.timestamp}</td>
+          <td><span class="badge ${r.rideStatus === 'Completed' ? 'badge-active' : 'badge-pending'}">${r.rideStatus}</span></td>
+        </tr>
+      `).join("");
+    });
+
+    function goBackToMyDashboard() {
+      const user = getCurrentUser();
+      if (!user) {
+        window.location.href = "../index.html";
+        return;
+      }
+      if (user.role === "admin") window.location.href = "admin-dashboard.html";
+      else if (user.role === "driver") window.location.href = "driver-dashboard.html";
+      else window.location.href = "student-dashboard.html";
+    }
+  </script>
+</body>
+</html>

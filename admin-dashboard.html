@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard - Campus Golf Cart Management</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <div class="app-container">
+    
+    <!-- Sidebar -->
+    <aside class="app-sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-icon">🛡️</div>
+        <div class="brand-text">
+          <h2>TransitAdmin</h2>
+          <span>Operations & Revenue</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a href="#sectionFinancials" class="nav-link active">📊 Revenue & 30% Ledger</a>
+        <a href="#sectionDrivers" class="nav-link">🛺 Driver Earnings & Commission</a>
+        <a href="#sectionApplications" class="nav-link">📝 Driver Applications</a>
+        <a href="#sectionWhitelist" class="nav-link">🎓 Student UID Whitelist</a>
+        <a href="#sectionStudents" class="nav-link">👥 Registered Students</a>
+        <a href="#sectionRides" class="nav-link">📜 All Campus Rides</a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-profile-widget">
+          <div class="profile-avatar">AD</div>
+          <div class="profile-meta">
+            <strong class="profile-name">Fleet Administrator</strong>
+            <small class="profile-sub">Campus Operations</small>
+          </div>
+        </div>
+        <button class="btn btn-outline btn-sm full-width" onclick="logout()">Log Out</button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      
+      <div class="top-bar">
+        <div class="page-title">
+          <h1>Campus Golf Cart Administration</h1>
+          <p>Fleet operations, 30% driver commission accounting, and university UID authorization</p>
+        </div>
+      </div>
+
+      <!-- Financial Ledger Metrics (30% Commission System) -->
+      <section id="sectionFinancials" style="margin-bottom: 2rem;">
+        <h2 style="font-size:1.3rem; color:#1E293B; margin-bottom:1rem;">Financial Summary & 30% Fleet Commission</h2>
+        
+        <div class="stats-grid">
+          
+          <div class="stat-card">
+            <div class="stat-icon bg-blue">💰</div>
+            <div class="stat-info">
+              <span class="stat-label">Total Fares Collected</span>
+              <strong class="stat-value" id="statTotalGrossRevenue">₹4,000.00</strong>
+              <small style="color:#64748B; font-size:0.75rem;">Across all golf carts</small>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon bg-orange">🏛️</div>
+            <div class="stat-info">
+              <span class="stat-label">Admin Revenue (30% Cut)</span>
+              <strong class="stat-value" id="statAdminCommission" style="color:#DC2626;">₹1,200.00</strong>
+              <small style="color:#DC2626; font-size:0.75rem; font-weight:700;">30% of each driver's earnings</small>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon bg-green">💵</div>
+            <div class="stat-info">
+              <span class="stat-label">Driver Payouts (70%)</span>
+              <strong class="stat-value" id="statDriverPayouts" style="color:#16A34A;">₹2,800.00</strong>
+              <small style="color:#64748B; font-size:0.75rem;">Disbursed to drivers</small>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon bg-purple">🛺</div>
+            <div class="stat-info">
+              <span class="stat-label">Active Approved Drivers</span>
+              <strong class="stat-value" id="statTotalDrivers">2</strong>
+              <small style="color:#64748B; font-size:0.75rem;">Campus fleet</small>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Driver-by-Driver Earnings & 30% Commission Breakdown Table -->
+      <section id="sectionDrivers" class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem; flex-wrap:wrap; gap:0.5rem;">
+          <div>
+            <h3 style="font-size:1.15rem; color:#1E293B;">Driver Fleet & 30% Commission Ledger</h3>
+            <p style="font-size:0.85rem; color:#64748B;">Each driver pays 30% of their gross earnings to the campus transport administration</p>
+          </div>
+        </div>
+
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Driver Details</th>
+                <th>Cart / Status</th>
+                <th>Total Rides</th>
+                <th>Gross Earnings</th>
+                <th>Admin Share (30%)</th>
+                <th>Driver Payout (70%)</th>
+                <th>Account Status</th>
+              </tr>
+            </thead>
+            <tbody id="adminDriverCommissionTableBody">
+              <!-- Dynamically populated -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Driver Applications Review & Approval -->
+      <section id="sectionApplications" class="card">
+        <div style="margin-bottom:1rem;">
+          <h3 style="font-size:1.15rem; color:#1E293B;">Driver Applications & License Verification</h3>
+          <p style="font-size:0.85rem; color:#64748B;">Approve driver applications to automatically generate their unique Driver ID (e.g. <code>DRV1003</code>)</p>
+        </div>
+
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>App ID</th>
+                <th>Applicant Name</th>
+                <th>Cart & License</th>
+                <th>Experience</th>
+                <th>Applied Date</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="adminDriverAppsTableBody">
+              <!-- Dynamically populated -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Student UID Whitelist Manager & Student Accounts -->
+      <section id="sectionWhitelist" class="content-grid-2">
+        
+        <!-- Whitelist Manager -->
+        <div class="card">
+          <div style="margin-bottom:1rem;">
+            <h3 style="font-size:1.15rem; color:#1E293B;">Authorized Student UID Whitelist</h3>
+            <p style="font-size:0.85rem; color:#64748B;">Only students whose university UID is listed here can register for transit.</p>
+          </div>
+
+          <!-- Add UID Form -->
+          <form onsubmit="handleAddAuthorizedUid(event)" style="margin-bottom:1.25rem; background:#F8FAFC; padding:1rem; border-radius:8px; border:1px solid var(--border-color);">
+            <div style="font-size:0.85rem; font-weight:700; color:#1E293B; margin-bottom:0.5rem;">+ Add Authorized Student UID</div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.5rem; margin-bottom:0.5rem;">
+              <input type="text" id="newAuthUid" placeholder="UID (e.g. 55443322)" required style="padding:0.5rem; font-size:0.85rem; border:1px solid #CBD5E1; border-radius:6px;">
+              <input type="text" id="newAuthName" placeholder="Student Full Name" required style="padding:0.5rem; font-size:0.85rem; border:1px solid #CBD5E1; border-radius:6px;">
+            </div>
+            <div style="display:flex; gap:0.5rem;">
+              <input type="text" id="newAuthDept" placeholder="Department (e.g. Civil Engg)" style="flex:1; padding:0.5rem; font-size:0.85rem; border:1px solid #CBD5E1; border-radius:6px;">
+              <button type="submit" class="btn btn-sm btn-primary">Authorize UID</button>
+            </div>
+          </form>
+
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Authorized UID</th>
+                  <th>Student Name</th>
+                  <th>Department</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="adminWhitelistedUidsTableBody">
+                <!-- Dynamically populated -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Registered Students -->
+        <div class="card" id="sectionStudents">
+          <div style="margin-bottom:1rem;">
+            <h3 style="font-size:1.15rem; color:#1E293B;">Active Student Accounts</h3>
+            <p style="font-size:0.85rem; color:#64748B;">Registered students with verified UID & ride wallet balances</p>
+          </div>
+
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>UID</th>
+                  <th>Student</th>
+                  <th>Department</th>
+                  <th>Wallet</th>
+                  <th>Status</th>
+                  <th>Manage</th>
+                </tr>
+              </thead>
+              <tbody id="adminStudentsTableBody">
+                <!-- Dynamically populated -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- All Campus Rides Log -->
+      <section id="sectionRides" class="card" style="margin-top:2rem;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+          <div>
+            <h3 style="font-size:1.15rem; color:#1E293B;">Master Ride & Fare Log</h3>
+            <p style="font-size:0.85rem; color:#64748B;">Every ₹20 ride record with student UID and 30% admin fee</p>
+          </div>
+        </div>
+
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Ride ID</th>
+                <th>Passenger</th>
+                <th>Driver</th>
+                <th>Fare</th>
+                <th>Admin (30%)</th>
+                <th>Timestamp</th>
+                <th>Ride Status</th>
+              </tr>
+            </thead>
+            <tbody id="adminAllRidesTableBody">
+              <!-- Dynamically populated -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+
+  </div>
+
+  <script src="../js/storage.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/rides.js"></script>
+  <script src="../js/admin.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      initAdminDashboard();
+    });
+  </script>
+</body>
+</html>
